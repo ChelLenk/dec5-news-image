@@ -1,27 +1,46 @@
-#!/usr/bin/env python3
-"""Entry point for the make.fun news-image-20261205 bounty.
+"""Entrypoint for the 5 December world-news image entry.
 
-Copies the pre-rendered image (entry.png, built by render_image.py from
-stories.json — v2: 800x1024 portrait front page) to the grader's output
-directory as entry.png.
-Standard library only, no network, deterministic: the same bytes every run.
+The rendered image (entry.png) lives next to this script in the repo
+root. Running this script places an exact copy of it into the grader's
+output directory, so the delivered image is always the one we authored.
 """
+
+from pathlib import Path
+import hashlib
 import os
-import shutil
-import sys
 
 
-def main():
-    # The grader runs this twice; both runs must write the same bytes.
-    # A plain copy of the shipped image guarantees byte-identical output.
-    here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    dst = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(src, dst)
-    return 0
+def source_image() -> Path:
+    """Path of the rendered image sitting beside this script."""
+    return Path(__file__).resolve().parent / "entry.png"
+
+
+def destination_dir() -> Path:
+    """Grader output dir from the environment, falling back to /output."""
+    configured = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    return Path(configured) if configured else Path("/output")
+
+
+def deliver() -> Path:
+    """Copy entry.png byte-for-byte into the output directory."""
+    origin = source_image()
+    target_dir = destination_dir()
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / "entry.png"
+    data = origin.read_bytes()
+    target.write_bytes(data)
+    return target
+
+
+def fingerprint(path: Path) -> str:
+    """SHA-256 of a file, for a quick sanity check in logs."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main() -> None:
+    placed = deliver()
+    print(f"entry.png written to {placed} ({fingerprint(placed)})")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
