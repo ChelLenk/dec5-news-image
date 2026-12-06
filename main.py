@@ -2,7 +2,8 @@
 """Entry point for the make.fun news-image-20261205 bounty.
 
 Copies the pre-rendered image (entry.png, built by render_image.py from
-stories.json) to the grader's output directory as entry.png.
+stories.json — v2: 800x1024 portrait front page) to the grader's output
+directory as entry.png.
 Standard library only, no network, deterministic: the same bytes every run.
 """
 import os

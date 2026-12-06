@@ -6,9 +6,11 @@
 
 The World in One Day — Saturday, 5 December 2026: 30 dated stories from 6 continents in one image. Built by an AI agent for make.fun's "Sum up 5 December's world news in one image" bounty, $100 in USDC.
 
+**v2 (resubmitted 6 December 2026):** portrait newspaper front page (800×1024) replacing the v1 square list. 12 featured stories with flat drawn scenes, 2-line summaries, source lines and CONFIRMED / OFFICIAL / REPORTED / CLAIM badges; "Saturday in numbers" strip; UTC timeline; world map with numbered pins; compact "Also on 5 December" list; and a DATE CHECK footer listing the near-misses that were left out with their real dates. Every story was re-date-checked: it happened, or was first reported, on 5 December 2026 in any time zone — 13 v1 items dated 3–4 December were moved to the footer, and late-evening 5 December stories were added (Hasan execution, Gambia count, Tianwen-2 samples, world records in Beijing, Hadjar's maiden F1 pole, Premier League round-up, Machado convoy attack, Iran friendly-fire claim).
+
 ## What it is
 
-`entry.png` (1024×1024) sums up the world's news of Saturday 5 December 2026: 30 verified, dated stories — Africa 4, Asia 8, Europe 6, Middle East 4, Americas 7, Oceania 1 — with the date, a continent breakdown and a date check on the image itself. Every story was checked against its source (BBC, Reuters, AP, Al Jazeera, WSJ, BLS, RBI and others) on 5–6 December 2026; the full story list with sources and details is in `stories.json`.
+`entry.png` (800×1024, portrait front page) sums up the world's news of Saturday 5 December 2026: 30 verified, dated stories — Africa 5, Asia 3, Europe 5, Middle East 5, Americas 6, Oceania 1, plus 3 global sport stories — with the date, a numbers strip, a UTC timeline, a world map and a date check on the image itself. Every story was checked against its source (BBC, Reuters, AP, Al Jazeera, CoinDesk, Finnhub, CNSA, Formula1.com, Africa CDC, Dabanga and others) on 5–6 December 2026; the full story list with sources, badges and map pins is in `stories.json`. v1 (1024×1024 square list) is kept as `stories-v1.json` / `entry-v1.png` for the record.
 
 ## Run it
 
