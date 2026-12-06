@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""v2 renderer: portrait newspaper front page, 800x1024, for news-image-20261205.
+"""v3 renderer: portrait newspaper front page, 800x1024, for news-image-20261205.
 
-Reads stories.json (v2: 12 featured cards with summaries + badges, 18-item
+Reads stories.json (v3: 12 featured cards with summaries + badges, 22-item
 also-list, numbers strip, UTC timeline, world map, DATE CHECK footer) and
 writes entry.png. Pillow only, no network, deterministic output.
 Usage: python3 render_image.py stories.json entry.png
@@ -413,7 +413,7 @@ def draw_also(dr, also, y):
     f_src = font(SANS, 9)
     dr.text((24, y), "ALSO ON 5 DECEMBER", font=f_head, fill=RED)
     y += 15
-    cols = 3
+    cols = 4
     gap = 10
     cw = (W - 48 - (cols - 1) * gap) // cols
     rows = (len(also) + cols - 1) // cols
@@ -452,8 +452,8 @@ def main(inp, out):
     featured = d["featured"]
     also = d["also"]
     assert len(featured) == 12, f"expected 12 featured, got {len(featured)}"
-    assert len(featured) + len(also) == 30, (
-        f"expected 30 stories, got {len(featured) + len(also)}")
+    assert len(featured) + len(also) == 34, (
+        f"expected 34 stories, got {len(featured) + len(also)}")
     img = Image.new("RGB", (W, H), PAPER)
     dr = ImageDraw.Draw(img)
     y = 10
